@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الجدول اليومي | جيم زون</title>
+
+    <!-- Bootstrap RTL + الأيقونات + الخط + ملف التنسيق الخارجي -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-activity brand-accent"></i> جيم <span class="brand-accent">زون</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gymNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gymNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">الرئيسية</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="daily.html">
+                الجدول اليومي <span class="badge bg-info text-dark today-count-badge">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="weekly.html">الجدول الأسبوعي</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="machines.html">أجهزة النادي</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">عن المشروع</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">تواصل معنا</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container py-4">
+      
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h2 class="fw-bold mb-1"><i class="bi bi-calendar-check text-info"></i> الجدول اليومي للنادي</h2>
+          <p class="text-secondary mb-0">اختر اليوم، أضف أجهزتك وعدد الجولات والتكرارات، وعلّم على التمرين عند إنجازه</p>
+        </div>
+        <span class="badge bg-info text-dark fs-6 px-3 py-2" id="dailySummaryBadge">اليوم: 0 تمارين</span>
+      </div>
+
+      <div class="card p-4 mb-4">
+        <form id="dailyAddForm" class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label for="dailyDaySelector" class="form-label fw-bold">اليوم</label>
+            <select id="dailyDaySelector" class="form-select">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+              <option value="الجمعة">الجمعة</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="dailyMachineSelect" class="form-label fw-bold">الجهاز من النادي</label>
+            <select id="dailyMachineSelect" class="form-select"></select>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <label for="dailySetsInput" class="form-label fw-bold">الجولات</label>
+            <input id="dailySetsInput" type="number" min="1" max="15" value="4" class="form-control">
+          </div>
+
+          <div class="col-6 col-md-3">
+            <label for="dailyRepsInput" class="form-label fw-bold">التكرارات / المدة</label>
+            <input id="dailyRepsInput" type="text" value="10-12" class="form-control" placeholder="مثال: 12 أو 20 دقيقة">
+          </div>
+
+          <div class="col-md-9">
+            <label for="dailyNotesInput" class="form-label fw-bold">ملاحظة للجهاز أو الوزن (اختياري)</label>
+            <input id="dailyNotesInput" type="text" class="form-control" placeholder="مثال: زيادة الوزن تدريجياً أو راحة 90 ثانية">
+          </div>
+
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-neon w-100 fw-bold">
+              <i class="bi bi-plus-circle"></i> إضافة لليوم
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="dailyEmptyAlert" class="alert alert-secondary text-center d-none">
+        لا توجد تمارين مضافة لهذا اليوم حتى الآن. أضف أول جهاز من النموذج بالأعلى.
+      </div>
+
+      <div class="row g-3" id="dailyWorkoutsList"></div>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="text-center">
+      <div class="container">
+        © 2026 جيم زون — نظام جدولة التمارين وأجهزة النادي (HTML + Bootstrap + JavaScript)
+      </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/machines-data.js"></script>
+    <script src="js/planner-storage.js"></script>
+    <script src="js/daily.js"></script>
+  </body>
+</html>
