@@ -1,0 +1,157 @@
+/* =========================================================
+   ملف التنسيقات المخصصة - مخطط جداول النادي وأجهزة الجيم
+   يعتمد على إطار عمل Bootstrap 5 + خطوط Tajawal
+   ========================================================= */
+
+:root {
+  --gym-bg: #090d16;
+  --gym-surface: #111827;
+  --gym-surface-2: #192234;
+  --gym-border: #26334d;
+  --gym-neon-blue: #00d2ff;
+  --gym-neon-green: #10b981;
+  --gym-neon-orange: #f59e0b;
+  --gym-text: #f3f4f6;
+  --gym-muted: #9ca3af;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--gym-bg);
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(0, 210, 255, 0.12), transparent 35%),
+    radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.10), transparent 35%);
+  color: var(--gym-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.7;
+}
+
+main {
+  flex: 1;
+}
+
+/* شريط التنقل */
+.navbar {
+  background-color: rgba(11, 16, 28, 0.94) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--gym-neon-blue);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #ffffff !important;
+  letter-spacing: 0.3px;
+}
+
+.brand-accent {
+  color: var(--gym-neon-green);
+}
+
+.nav-link {
+  font-weight: 600;
+  color: #d1d5db !important;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gym-neon-blue) !important;
+  font-weight: 700;
+}
+
+/* البانر الرئيسي */
+.gym-hero {
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.18), rgba(16, 185, 129, 0.14), #111827);
+  border: 1px solid var(--gym-border);
+  border-radius: 1.35rem;
+  padding: 3rem 1.75rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* البطاقات والأقسام */
+.card {
+  background-color: var(--gym-surface);
+  border: 1px solid var(--gym-border);
+  border-radius: 1rem;
+  color: var(--gym-text);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gym-neon-blue);
+  box-shadow: 0 12px 24px rgba(0, 210, 255, 0.12);
+}
+
+.machine-img {
+  height: 175px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--gym-border);
+}
+
+.stat-card {
+  background: linear-gradient(180deg, var(--gym-surface-2), var(--gym-surface));
+  border: 1px solid var(--gym-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--gym-neon-blue);
+}
+
+/* أزرار التفاعل */
+.btn-neon {
+  background: linear-gradient(135deg, var(--gym-neon-blue), #0284c7);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, var(--gym-neon-green), #059669);
+  color: #ffffff;
+}
+
+/* حقول الإدخال والجداول والنوافذ */
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+  background-color: #0b101b;
+  color: #ffffff;
+  border-color: var(--gym-border);
+}
+
+.table {
+  color: var(--gym-text);
+  border-color: var(--gym-border);
+}
+
+.table thead th {
+  background-color: var(--gym-surface-2);
+  color: var(--gym-neon-blue);
+  border-color: var(--gym-border);
+}
+
+.modal-content {
+  background-color: var(--gym-surface);
+  border: 1px solid var(--gym-border);
+  color: var(--gym-text);
+}
+
+/* الفوتر */
+footer {
+  background-color: #0b101b;
+  border-top: 1px solid var(--gym-border);
+  padding: 1.25rem 0;
+  margin-top: 3rem;
+  color: var(--gym-muted);
+}
